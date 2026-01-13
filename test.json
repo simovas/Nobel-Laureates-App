@@ -1,0 +1,30 @@
+[
+    {
+        "fullname": "A Lovela",
+        "organisation": null,
+        "sex": "F",
+        "birth_year": 1815,
+        "death_year": 1852,
+        "country": "United Kingdom",
+        "year": 1843,
+        "category": "Literature",
+        "contrib_sk": "Za matematizie",
+        "contrib_en": "For visionary matics",
+        "language_sk": "angličina",
+        "language_en": "English",
+        "genre_sk": "esej",
+        "genre_en": "essay"
+    },
+    {
+        "fullname": null,
+        "organisation": "Princeton",
+        "sex": "M",
+        "birth_year": 1928,
+        "death_year": 2015,
+        "country": "USA",
+        "year": 1994,
+        "category": "Peace",
+        "contrib_sk": "Za rovnovážnu teóriu",
+        "contrib_en": "For equilibrium theory"
+    }
+]

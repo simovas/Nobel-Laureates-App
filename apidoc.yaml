@@ -1,0 +1,268 @@
+openapi: 3.0.0
+paths:
+  /laureates:
+    get:
+      tags:
+        - Laureates
+      summary: 'Získa zoznam všetkých laureátov'
+      operationId: 936f639d53ecfb6afcb921ed30880e84
+      responses:
+        '200':
+          description: 'Zoznam laureátov'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  properties: { id: { type: integer }, fullname: { type: string, nullable: true }, organisation: { type: string, nullable: true }, sex: { type: string, nullable: true }, birth_year: { type: integer, nullable: true }, death_year: { type: integer, nullable: true }, years: { type: string }, categories: { type: string }, countries: { type: string } }
+                  type: object
+    post:
+      tags:
+        - laureates
+      summary: 'Vytvorenie nového laureáta'
+      description: 'Create a new laureate.'
+      operationId: createLaureate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - country
+                - contrib_sk
+                - contrib_en
+                - category
+                - year
+              properties:
+                fullname:
+                  type: string
+                  example: 'Marie Curie'
+                organisation:
+                  type: string
+                  example: 'University of Paris'
+                sex:
+                  type: string
+                  enum: [M, F]
+                  example: F
+                birth_year:
+                  type: integer
+                  example: 1867
+                death_year:
+                  type: integer
+                  example: 1934
+                country:
+                  type: string
+                  example: France
+                year:
+                  type: integer
+                  example: 1903
+                category:
+                  type: string
+                  example: Chemistry
+                contrib_sk:
+                  type: string
+                  example: 'za výskum rádioaktívnych prvkov'
+                contrib_en:
+                  type: string
+                  example: 'for research on radioactive elements'
+                language_sk:
+                  type: string
+                  example: slovenčina
+                language_en:
+                  type: string
+                  example: Slovak
+                genre_sk:
+                  type: string
+                  example: poézia
+                genre_en:
+                  type: string
+                  example: poetry
+              type: object
+      responses:
+        '201':
+          description: 'Laureát bol úspešne vytvorený'
+          content:
+            application/json:
+              schema:
+                properties:
+                  message: { type: string, example: 'Laureát bol úspešne vytvorený' }
+                  data: { type: object }
+                type: object
+        '400':
+          description: 'Chyba pri vytváraní laureáta'
+          content:
+            application/json:
+              schema:
+                properties:
+                  message: { type: string, example: 'Chyba pri vytváraní laureáta' }
+                  error: { type: string, example: 'Laureát s rovnakým menom alebo organizáciou už existuje.' }
+                type: object
+  '/laureates/{id}':
+    get:
+      tags:
+        - Laureates
+      summary: 'Získa detailné informácie o jednom laureátovi'
+      operationId: getLaureateById
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID laureáta'
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Detail laureáta'
+          content:
+            application/json:
+              schema:
+                properties:
+                  id: { type: integer, example: 5 }
+                  fullname: { type: string, example: 'Pierre Curie', nullable: true }
+                  organisation: { type: string, example: null, nullable: true }
+                  sex: { type: string, example: M, nullable: true }
+                  birth_year: { type: integer, example: 1859, nullable: true }
+                  death_year: { type: integer, example: 1906, nullable: true }
+                  country: { type: string, example: France }
+                  year: { type: integer, example: 1903 }
+                  category: { type: string, example: Physics }
+                  contrib_sk: { type: string, example: 'za objav spontánnej rádioaktivity' }
+                  contrib_en: { type: string, example: 'for his discovery of spontaneous radioactivity' }
+                  language_sk: { type: string, example: null, nullable: true }
+                  language_en: { type: string, example: null, nullable: true }
+                  genre_sk: { type: string, example: null, nullable: true }
+                  genre_en: { type: string, example: null, nullable: true }
+                type: object
+        '404':
+          description: 'Laureát neexistuje'
+    put:
+      tags:
+        - laureates
+      summary: 'Aktualizuje existujúceho laureáta'
+      operationId: updateLaureate
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID laureáta'
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                fullname:
+                  type: string
+                  example: 'Albert Einstein'
+                organisation:
+                  type: string
+                  example: 'Princeton University'
+                sex:
+                  type: string
+                  enum: [M, F]
+                  example: M
+                birth_year:
+                  type: integer
+                  example: 1879
+                death_year:
+                  type: integer
+                  example: 1955
+                country:
+                  type: string
+                  example: Switzerland
+              type: object
+      responses:
+        '200':
+          description: 'Laureát úspešne upravený'
+        '400':
+          description: 'Chyba pri úprave laureáta'
+        '404':
+          description: 'Laureát neexistuje'
+    delete:
+      tags:
+        - laureates
+      summary: 'Zmaže laureáta a všetky súvisiace údaje, ktoré už nik nepoužíva'
+      operationId: deleteLaureate
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID laureáta, ktorý sa má zmazať'
+          required: true
+          schema:
+            type: integer
+      responses:
+        '201':
+          description: 'Laureát úspešne zmazaný'
+        '404':
+          description: 'Laureát neexistuje'
+        '400':
+          description: 'Zmazanie sa nepodarilo'
+  '/laureates/{id}/prize':
+    post:
+      tags:
+        - laureates
+      summary: 'Pridá cenu k existujúcemu laureátovi'
+      operationId: createPrize
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID laureáta'
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - year
+                - category
+                - contrib_sk
+                - contrib_en
+              properties:
+                year:
+                  type: integer
+                  example: 2023
+                category:
+                  type: string
+                  example: Literature
+                contrib_sk:
+                  type: string
+                  example: 'za významný prínos k literatúre'
+                contrib_en:
+                  type: string
+                  example: 'for significant contribution to literature'
+                language_sk:
+                  type: string
+                  example: slovenčina
+                language_en:
+                  type: string
+                  example: Slovak
+                genre_sk:
+                  type: string
+                  example: poézia
+                genre_en:
+                  type: string
+                  example: poetry
+              type: object
+      responses:
+        '201':
+          description: 'Cena bola úspešne pridaná'
+        '400':
+          description: 'Chyba pri vytváraní ceny'
+        '404':
+          description: 'Laureát neexistuje'
+tags:
+  -
+    name: laureates
+    description: 'Operácie pre prácu s laureátmi a ich cenami'
+  -
+    name: Laureates
+    description: Laureates
